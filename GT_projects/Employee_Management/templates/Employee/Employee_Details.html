@@ -1,0 +1,50 @@
+<style>
+    table,td,th {
+        border: 1px solid;
+        padding: 10px;
+        background-color:Khaki ;
+
+
+    }
+    .but:hover{
+        color:red;
+    }
+
+    }
+    .upt:hover{
+        color:blue;
+    }
+
+</style>
+
+<h1>EMPLOYEE DETAILS </h1>
+
+<table>
+    <thead>
+    <tr>
+          <th>Name</th>
+          <th>ID</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Update</th>
+          <th>Delete</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for Employee in all_detail %}
+            <tr>
+                <td>{{ Employee.name }}</td>
+                <td>{{ Employee.emp_id }}</td>
+                <td>{{ Employee.department }}</td>
+                <td>{{ Employee.salary }}</td>
+                <td>
+                    <a href="{% url 'employee_update' Employee.id %}"><button class="upt">Update</button></a>
+                </td>
+                <td>
+                    <a href="{% url 'employee_delete' Employee.id %}"><button class="but" >Delete</button></a>
+                </td>
+
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

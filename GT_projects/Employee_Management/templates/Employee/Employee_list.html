@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+</head>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<body>
+
+    <h1>Employee adding page</h1>
+
+<form ACTION="" METHOD="POST">
+
+    {% csrf_token %}
+    {{employee_forms}}
+    <input type="submit" value="login">
+
+</form>
+
+</body>
+
+</html>
